@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 4.4: Alzheimer CDSS Use Case Diagram</title>
+  <desc id="desc">UML use case diagram showing clinician and administrator interactions with the Alzheimer clinical decision support system.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 25px; font-weight: 700; }
+      .boundary-title { font-size: 19px; font-weight: 700; }
+      .actor-label { font-size: 16px; font-weight: 600; }
+      .uc { fill: #eef4ff; stroke: #3156a6; stroke-width: 2; }
+      .uc-text { font-size: 15px; text-anchor: middle; }
+      .association { fill: none; stroke: #526174; stroke-width: 1.7; }
+      .include { fill: none; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 7 5; marker-end: url(#arrow); }
+      .label { font-size: 13px; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text class="title" x="600" y="40" text-anchor="middle">Figure 4.4: Use Case Diagram</text>
+
+  <rect x="295" y="72" width="760" height="635" rx="14" fill="#fbfdff" stroke="#64748b" stroke-width="2.2"/>
+  <text class="boundary-title" x="675" y="105" text-anchor="middle">Alzheimer's Clinical Decision Support System</text>
+
+  <!-- Associations are drawn behind the use cases. -->
+  <g class="association">
+    <path d="M143 235 L385 165"/>
+    <path d="M143 235 L605 165"/>
+    <path d="M143 235 L385 285"/>
+    <path d="M143 235 L605 365"/>
+    <path d="M143 235 L385 455"/>
+    <path d="M143 235 L605 465"/>
+    <path d="M143 235 L385 570"/>
+    <path d="M143 235 L605 635"/>
+    <path d="M1070 220 L930 165"/>
+  </g>
+
+  <!-- Include relationships -->
+  <g class="include">
+    <path d="M470 309 L570 361"/>
+    <path d="M470 308 L470 430"/>
+    <path d="M520 455 L565 465"/>
+    <path d="M680 181 L680 239"/>
+    <path d="M680 281 L680 343"/>
+  </g>
+  <text class="label" x="512" y="341">«include»</text>
+  <text class="label" x="482" y="383">«include»</text>
+  <text class="label" x="526" y="442">«include»</text>
+  <text class="label" x="690" y="218">«include»</text>
+  <text class="label" x="690" y="320">«include»</text>
+
+  <!-- Clinician actor -->
+  <g stroke="#172033" stroke-width="3" fill="none" stroke-linecap="round">
+    <circle cx="105" cy="170" r="20" fill="#ffffff"/>
+    <path d="M105 190 L105 270 M65 218 L145 218 M105 270 L72 320 M105 270 L138 320"/>
+  </g>
+  <text class="actor-label" x="105" y="350" text-anchor="middle">Doctor / Clinician</text>
+
+  <!-- Administrator actor -->
+  <g stroke="#172033" stroke-width="3" fill="none" stroke-linecap="round">
+    <circle cx="1095" cy="160" r="20" fill="#ffffff"/>
+    <path d="M1095 180 L1095 260 M1055 208 L1135 208 M1095 260 L1062 310 M1095 260 L1128 310"/>
+  </g>
+  <text class="actor-label" x="1095" y="340" text-anchor="middle">Administrator</text>
+
+  <!-- Use cases -->
+  <g>
+    <ellipse class="uc" cx="430" cy="165" rx="112" ry="31"/>
+    <text class="uc-text" x="430" y="171">Manage patient profiles</text>
+
+    <ellipse class="uc" cx="680" cy="165" rx="112" ry="31"/>
+    <text class="uc-text" x="680" y="171">Analyze MRI scan</text>
+
+    <ellipse class="uc" cx="930" cy="165" rx="105" ry="31"/>
+    <text class="uc-text" x="930" y="171">Manage user accounts</text>
+
+    <ellipse class="uc" cx="680" cy="260" rx="112" ry="31"/>
+    <text class="uc-text" x="680" y="256">Preprocess image</text>
+    <text class="uc-text" x="680" y="274">and classify MRI</text>
+
+    <ellipse class="uc" cx="430" cy="285" rx="112" ry="31"/>
+    <text class="uc-text" x="430" y="291">Submit assessment</text>
+
+    <ellipse class="uc" cx="680" cy="365" rx="112" ry="31"/>
+    <text class="uc-text" x="680" y="361">Validate assessment</text>
+    <text class="uc-text" x="680" y="379">scores</text>
+
+    <ellipse class="uc" cx="430" cy="455" rx="112" ry="31"/>
+    <text class="uc-text" x="430" y="451">Predict clinical</text>
+    <text class="uc-text" x="430" y="469">stage</text>
+
+    <ellipse class="uc" cx="680" cy="465" rx="112" ry="31"/>
+    <text class="uc-text" x="680" y="461">View explanations</text>
+    <text class="uc-text" x="680" y="479">and recommendations</text>
+
+    <ellipse class="uc" cx="430" cy="570" rx="112" ry="31"/>
+    <text class="uc-text" x="430" y="566">Review and sign off</text>
+    <text class="uc-text" x="430" y="584">assessment</text>
+
+    <ellipse class="uc" cx="680" cy="635" rx="112" ry="31"/>
+    <text class="uc-text" x="680" y="641">Generate PDF report</text>
+  </g>
+
+  <text x="675" y="735" text-anchor="middle" font-size="13" fill="#64748b">
+    Optional MRI analysis can be linked to an assessment; clinician review remains part of the workflow.
+  </text>
+</svg>

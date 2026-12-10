@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1040" viewBox="0 0 1500 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 4.7: Alzheimer CDSS Class Diagram</title>
+  <desc id="desc">UML class diagram of the persistent entities and main analysis services in the Alzheimer clinical decision support system.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 25px; font-weight: 700; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 2; }
+      .entity-head { fill: #eaf1ff; stroke: #334155; stroke-width: 2; }
+      .service-head { fill: #e9f7ef; stroke: #334155; stroke-width: 2; }
+      .name { font-size: 18px; font-weight: 700; text-anchor: middle; }
+      .stereo { font-size: 13px; font-style: italic; text-anchor: middle; fill: #475569; }
+      .attr { font-size: 14px; }
+      .divider { stroke: #64748b; stroke-width: 1.4; }
+      .rel { stroke: #475569; stroke-width: 1.8; fill: none; }
+      .dep { stroke: #64748b; stroke-width: 1.7; stroke-dasharray: 7 5; fill: none; marker-end: url(#arrow); }
+      .mult { font-size: 13px; font-weight: 700; fill: #334155; }
+      .label { font-size: 13px; fill: #475569; }
+      .note { fill: #fff8df; stroke: #d3a52c; stroke-width: 1.4; }
+    </style>
+  </defs>
+  <rect width="1500" height="1040" fill="#ffffff"/>
+  <text class="title" x="750" y="42" text-anchor="middle">Figure 4.7: Class Diagram</text>
+
+  <!-- Relationships behind classes -->
+  <g class="rel">
+    <path d="M740 285 H780"/>
+    <path d="M575 515 V540 H1060 V515 H1080"/>
+    <path d="M1030 310 H1080"/>
+  </g>
+  <text class="mult" x="741" y="274">1</text>
+  <text class="mult" x="760" y="274">0..*</text>
+  <text class="label" x="742" y="301">owns</text>
+  <rect x="770" y="523" width="115" height="19" fill="#ffffff"/>
+  <text class="label" x="775" y="538">has assessments</text>
+  <text class="mult" x="585" y="532">1</text>
+  <text class="mult" x="1040" y="532">0..*</text>
+  <text class="mult" x="1032" y="299">0..1</text>
+  <text class="mult" x="1058" y="299">0..*</text>
+  <text class="label" x="1033" y="326">linked MRI</text>
+
+  <!-- Persistent domain classes -->
+  <g>
+    <rect class="box" x="40" y="85" width="300" height="430" rx="3"/>
+    <path class="entity-head" d="M40 88 Q40 85 43 85 H337 Q340 85 340 88 V140 H40 Z"/>
+    <text class="name" x="190" y="119">User</text>
+    <line class="divider" x1="40" y1="140" x2="340" y2="140"/>
+    <text class="attr" x="58" y="167">+ id: int</text>
+    <text class="attr" x="58" y="191">+ username: string (unique)</text>
+    <text class="attr" x="58" y="215">+ full_name: string</text>
+    <text class="attr" x="58" y="239">+ hashed_password: string</text>
+    <text class="attr" x="58" y="263">+ role: admin | doctor | staff</text>
+    <text class="attr" x="58" y="287">+ doctor_id: string</text>
+    <text class="attr" x="58" y="311">+ department: string</text>
+    <line class="divider" x1="40" y1="335" x2="340" y2="335"/>
+    <text class="attr" x="58" y="365">+ authenticate()</text>
+    <text class="attr" x="58" y="389">+ registerDoctor()</text>
+    <text class="attr" x="58" y="413">+ createUser() [admin]</text>
+
+    <rect class="box" x="410" y="85" width="330" height="430" rx="3"/>
+    <path class="entity-head" d="M410 88 Q410 85 413 85 H737 Q740 85 740 88 V140 H410 Z"/>
+    <text class="name" x="575" y="119">Patient</text>
+    <line class="divider" x1="410" y1="140" x2="740" y2="140"/>
+    <text class="attr" x="428" y="167">+ id: int</text>
+    <text class="attr" x="428" y="191">+ full_name: string</text>
+    <text class="attr" x="428" y="215">+ age: int</text>
+    <text class="attr" x="428" y="239">+ gender: string</text>
+    <text class="attr" x="428" y="263">+ education_years: int</text>
+    <text class="attr" x="428" y="287">+ medical_history: text</text>
+    <text class="attr" x="428" y="311">+ family_history: text</text>
+    <text class="attr" x="428" y="335">+ medications: text</text>
+    <line class="divider" x1="410" y1="359" x2="740" y2="359"/>
+    <text class="attr" x="428" y="389">+ createPatient()</text>
+    <text class="attr" x="428" y="413">+ viewHistory()</text>
+
+    <rect class="box" x="780" y="85" width="250" height="430" rx="3"/>
+    <path class="entity-head" d="M780 88 Q780 85 783 85 H1027 Q1030 85 1030 88 V140 H780 Z"/>
+    <text class="name" x="905" y="119">MRIScan</text>
+    <line class="divider" x1="780" y1="140" x2="1030" y2="140"/>
+    <text class="attr" x="798" y="167">+ id: int</text>
+    <text class="attr" x="798" y="191">+ patient_id: int (FK)</text>
+    <text class="attr" x="798" y="215">+ filename: string</text>
+    <text class="attr" x="798" y="239">+ file_format: string</text>
+    <text class="attr" x="798" y="263">+ predicted_stage: string</text>
+    <text class="attr" x="798" y="287">+ confidence_score: float</text>
+    <text class="attr" x="798" y="311">+ stage_probabilities: JSON</text>
+    <text class="attr" x="798" y="335">+ heatmap_url: string</text>
+    <line class="divider" x1="780" y1="359" x2="1030" y2="359"/>
+    <text class="attr" x="798" y="389">+ uploadAndAnalyze()</text>
+    <text class="attr" x="798" y="413">+ viewPatientScans()</text>
+
+    <rect class="box" x="1080" y="85" width="380" height="600" rx="3"/>
+    <path class="entity-head" d="M1080 88 Q1080 85 1083 85 H1457 Q1460 85 1460 88 V140 H1080 Z"/>
+    <text class="name" x="1270" y="119">Assessment</text>
+    <line class="divider" x1="1080" y1="140" x2="1460" y2="140"/>
+    <text class="attr" x="1098" y="167">+ id: int</text>
+    <text class="attr" x="1098" y="191">+ patient_id: int (FK)</text>
+    <text class="attr" x="1098" y="215">+ mri_scan_id: int? (FK)</text>
+    <text class="attr" x="1098" y="239">+ created_by: string</text>
+    <text class="attr" x="1098" y="263">+ mmse_score, moca_score: float</text>
+    <text class="attr" x="1098" y="287">+ adl_score: float</text>
+    <text class="attr" x="1098" y="311">+ behaviour_score: float</text>
+    <text class="attr" x="1098" y="335">+ language_score: float</text>
+    <text class="attr" x="1098" y="359">+ attention_score: float</text>
+    <text class="attr" x="1098" y="383">+ executive_score: float</text>
+    <text class="attr" x="1098" y="407">+ predicted_stage: string</text>
+    <text class="attr" x="1098" y="431">+ stage_probabilities: JSON</text>
+    <text class="attr" x="1098" y="455">+ feature_importance: JSON</text>
+    <text class="attr" x="1098" y="479">+ explainable_ai: JSON</text>
+    <text class="attr" x="1098" y="503">+ recommendations: JSON</text>
+    <text class="attr" x="1098" y="527">+ review_status: string</text>
+    <text class="attr" x="1098" y="551">+ reviewed_by, reviewed_at</text>
+    <line class="divider" x1="1080" y1="575" x2="1460" y2="575"/>
+    <text class="attr" x="1098" y="605">+ runStagingPipeline()</text>
+    <text class="attr" x="1098" y="629">+ reviewAndSignOff()</text>
+    <text class="attr" x="1098" y="653">+ generatePDFReport()</text>
+  </g>
+
+  <!-- Analysis services -->
+  <text x="750" y="570" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">Analysis Services</text>
+  <g class="dep">
+    <path d="M190 515 V610"/>
+    <path d="M575 515 V610"/>
+    <path d="M865 515 V610"/>
+    <path d="M1080 640 C1010 700 620 700 575 730"/>
+    <path d="M1080 650 C1050 720 865 720 865 730"/>
+  </g>
+
+  <g>
+    <rect class="box" x="40" y="610" width="300" height="250" rx="3"/>
+    <path class="service-head" d="M40 613 Q40 610 43 610 H337 Q340 610 340 613 V665 H40 Z"/>
+    <text class="stereo" x="190" y="634">&lt;&lt;service&gt;&gt;</text>
+    <text class="name" x="190" y="657">AuthService</text>
+    <line class="divider" x1="40" y1="665" x2="340" y2="665"/>
+    <text class="attr" x="58" y="697">+ verifyCredentials()</text>
+    <text class="attr" x="58" y="721">+ issueAccessToken()</text>
+    <text class="attr" x="58" y="745">+ enforceRole()</text>
+
+    <rect class="box" x="420" y="610" width="310" height="250" rx="3"/>
+    <path class="service-head" d="M420 613 Q420 610 423 610 H727 Q730 610 730 613 V665 H420 Z"/>
+    <text class="stereo" x="575" y="634">&lt;&lt;service&gt;&gt;</text>
+    <text class="name" x="575" y="657">ClinicalPredictor</text>
+    <line class="divider" x1="420" y1="665" x2="730" y2="665"/>
+    <text class="attr" x="438" y="697">+ buildFeatureVector()</text>
+    <text class="attr" x="438" y="721">+ predictFiveStage()</text>
+    <text class="attr" x="438" y="745">+ returnProbabilities()</text>
+
+    <rect class="box" x="770" y="610" width="310" height="250" rx="3"/>
+    <path class="service-head" d="M770 613 Q770 610 773 610 H1077 Q1080 610 1080 613 V665 H770 Z"/>
+    <text class="stereo" x="925" y="634">&lt;&lt;service&gt;&gt;</text>
+    <text class="name" x="925" y="657">MRIClassifier</text>
+    <line class="divider" x1="770" y1="665" x2="1080" y2="665"/>
+    <text class="attr" x="788" y="697">+ preprocessImage()</text>
+    <text class="attr" x="788" y="721">+ predictFourClassMRI()</text>
+    <text class="attr" x="788" y="745">+ generateGradCAM()</text>
+
+    <rect class="box" x="1120" y="730" width="340" height="250" rx="3"/>
+    <path class="service-head" d="M1120 733 Q1120 730 1123 730 H1457 Q1460 730 1460 733 V785 H1120 Z"/>
+    <text class="stereo" x="1290" y="754">&lt;&lt;service&gt;&gt;</text>
+    <text class="name" x="1290" y="777">DecisionSupportServices</text>
+    <line class="divider" x1="1120" y1="785" x2="1460" y2="785"/>
+    <text class="attr" x="1138" y="817">+ explainWithSHAP()</text>
+    <text class="attr" x="1138" y="841">+ buildRecommendations()</text>
+    <text class="attr" x="1138" y="865">+ generatePDFReport()</text>
+    <text class="attr" x="1138" y="889">+ recordPhysicianReview()</text>
+  </g>
+
+  <rect class="note" x="40" y="900" width="1030" height="76" rx="6"/>
+  <text class="label" x="58" y="928">Note: User identity on an assessment is stored as created_by / reviewed_by text in the current schema;</text>
+  <text class="label" x="58" y="951">there is no User foreign key. Relationships shown above reflect the Patient and optional MRI foreign keys.</text>
+</svg>

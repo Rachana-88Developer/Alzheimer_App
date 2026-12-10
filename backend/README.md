@@ -28,3 +28,19 @@ API docs: http://localhost:8000/docs
 python -m app.ml.train
 ```
 This generates a synthetic dataset, trains the configured model, and writes the artifact to `ml/artifacts/model.pkl`.
+
+## Train and evaluate the MRI model with Kaggle data
+
+The MRI classifier uses the public Kaggle image dataset
+[`karthickm18itr043/alzheimer`](https://www.kaggle.com/datasets/karthickm18itr043/alzheimer),
+version 1. The first run downloads and caches the archive under `backend/data/`,
+trains on Kaggle's `train` split, evaluates on its separate `test` split, and
+saves model weights to `app/ml/artifacts/mri_kaggle_cnn_weights.pt`.
+
+```bash
+python -m app.ml.train_mri
+```
+
+Use `--epochs` and `--batch-size` to change training settings. The dataset has
+an unknown Kaggle license; check its terms before redistributing it. This
+research/demo model is not validated for clinical diagnosis.

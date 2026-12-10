@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 4.6: Assessment and Physician Review Sequence Diagram</title>
+  <desc id="desc">UML sequence diagram of login, patient selection, optional MRI analysis, clinical assessment, prediction, explanation, review, and PDF reporting.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="return" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 25px; font-weight: 700; }
+      .head { fill: #eaf1ff; stroke: #3156a6; stroke-width: 2; }
+      .headtext { font-size: 15px; font-weight: 700; text-anchor: middle; }
+      .life { stroke: #94a3b8; stroke-width: 1.7; stroke-dasharray: 8 6; }
+      .msg { stroke: #334155; stroke-width: 1.8; marker-end: url(#arrow); }
+      .ret { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 7 5; marker-end: url(#return); }
+      .label { font-size: 14px; }
+      .frame { fill: #ffffff; stroke: #64748b; stroke-width: 1.7; }
+      .frame-title { fill: #eef2f7; stroke: #64748b; stroke-width: 1.5; }
+      .frame-label { font-size: 14px; font-weight: 700; }
+      .note { fill: #fff8df; stroke: #d3a52c; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="#ffffff"/>
+  <text class="title" x="800" y="42" text-anchor="middle">Figure 4.6: Assessment and Physician Review Sequence</text>
+
+  <!-- Participants -->
+  <g>
+    <rect class="head" x="35" y="75" width="170" height="58" rx="8"/>
+    <text class="headtext" x="120" y="100"><tspan x="120">Doctor /</tspan><tspan x="120" dy="19">Clinician</tspan></text>
+    <rect class="head" x="275" y="75" width="180" height="58" rx="8"/>
+    <text class="headtext" x="365" y="110">React Web App</text>
+    <rect class="head" x="535" y="75" width="180" height="58" rx="8"/>
+    <text class="headtext" x="625" y="110">FastAPI Backend</text>
+    <rect class="head" x="795" y="75" width="180" height="58" rx="8"/>
+    <text class="headtext" x="885" y="110">SQLite Database</text>
+    <rect class="head" x="1055" y="75" width="200" height="58" rx="8"/>
+    <text class="headtext" x="1155" y="110">ML / MRI Services</text>
+    <rect class="head" x="1335" y="75" width="200" height="58" rx="8"/>
+    <text class="headtext" x="1435" y="110">Report Generator</text>
+  </g>
+  <g class="life">
+    <path d="M120 133 V1135"/><path d="M365 133 V1135"/><path d="M625 133 V1135"/>
+    <path d="M885 133 V1135"/><path d="M1155 133 V1135"/><path d="M1435 133 V1135"/>
+  </g>
+
+  <!-- Login and patient lookup -->
+  <path class="msg" d="M120 165 H365"/>
+  <text class="label" x="220" y="157">1. Enter credentials</text>
+  <path class="msg" d="M365 200 H625"/>
+  <text class="label" x="440" y="192">2. POST /api/auth/login</text>
+  <path class="msg" d="M625 235 H885"/>
+  <text class="label" x="690" y="227">3. Verify user record</text>
+  <path class="ret" d="M885 270 H625"/>
+  <text class="label" x="700" y="262">4. User / auth result</text>
+  <path class="ret" d="M625 305 H365"/>
+  <text class="label" x="440" y="297">5. JWT token</text>
+  <path class="msg" d="M120 340 H365"/>
+  <text class="label" x="215" y="332">6. Select or register patient</text>
+  <path class="msg" d="M365 375 H625"/>
+  <text class="label" x="450" y="367">7. GET / POST /api/patients</text>
+  <path class="msg" d="M625 410 H885"/>
+  <text class="label" x="695" y="402">8. Read / save patient</text>
+  <path class="ret" d="M885 445 H625"/>
+  <text class="label" x="705" y="437">9. Patient record</text>
+  <path class="ret" d="M625 480 H365"/>
+  <text class="label" x="470" y="472">10. Patient profile</text>
+
+  <!-- Optional MRI fragment -->
+  <rect class="frame" x="240" y="505" width="1320" height="150" rx="4"/>
+  <path class="frame-title" d="M240 505 H425 L440 520 H1560 V540 H240 Z"/>
+  <text class="frame-label" x="255" y="528">opt [MRI scan is available]</text>
+  <path class="msg" d="M120 565 H365"/>
+  <text class="label" x="215" y="557">11. Upload MRI</text>
+  <path class="msg" d="M365 590 H625"/>
+  <text class="label" x="450" y="582">12. POST /api/mri/upload</text>
+  <path class="msg" d="M625 615 H1155"/>
+  <text class="label" x="795" y="607">13. Preprocess, CNN prediction, Grad-CAM</text>
+  <path class="msg" d="M625 638 H885"/>
+  <text class="label" x="685" y="632">14. Save MRI result</text>
+
+  <!-- Assessment and analysis -->
+  <path class="msg" d="M120 690 H365"/>
+  <text class="label" x="205" y="682">15. Enter scores and submit</text>
+  <path class="msg" d="M365 730 H625"/>
+  <text class="label" x="425" y="722">16. POST /api/patients/{id}/assessments</text>
+  <path class="msg" d="M625 770 H885"/>
+  <text class="label" x="700" y="762">17. Load patient / linked MRI</text>
+  <path class="msg" d="M625 810 H1155"/>
+  <text class="label" x="770" y="802">18. Validate, stage, optional 60/40 fusion, explain, recommend</text>
+  <path class="msg" d="M625 850 H885"/>
+  <text class="label" x="700" y="842">19. Save assessment and outputs</text>
+  <path class="ret" d="M885 890 H625"/>
+  <text class="label" x="705" y="882">20. Assessment record</text>
+  <path class="ret" d="M625 930 H365"/>
+  <text class="label" x="445" y="922">21. Stage, probabilities, explanation</text>
+  <path class="msg" d="M120 970 H365"/>
+  <text class="label" x="205" y="962">22. Confirm / sign off</text>
+  <path class="msg" d="M365 1010 H625"/>
+  <text class="label" x="420" y="1002">23. PATCH review status and notes</text>
+  <path class="msg" d="M625 1050 H885"/>
+  <text class="label" x="700" y="1042">24. Persist reviewer and timestamp</text>
+  <path class="msg" d="M365 1090 H1435"/>
+  <text class="label" x="1080" y="1082">25. Request PDF report</text>
+  <path class="ret" d="M1435 1130 H365"/>
+  <text class="label" x="870" y="1122">26. Return generated PDF</text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1320" viewBox="0 0 1000 1320" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 4.5: Alzheimer CDSS Assessment Activity Diagram</title>
+  <desc id="desc">Activity diagram showing login, patient selection, optional MRI analysis, clinical staging, physician review, sign-off, and report generation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 24px; font-weight: 700; }
+      .action { fill: #eaf1ff; stroke: #3156a6; stroke-width: 2; }
+      .action-text { font-size: 15px; text-anchor: middle; }
+      .decision { fill: #fff8df; stroke: #d97706; stroke-width: 2.2; }
+      .decision-text { font-size: 15px; font-weight: 700; text-anchor: middle; }
+      .flow { fill: none; stroke: #334155; stroke-width: 2; marker-end: url(#arrow); }
+      .label { font-size: 14px; fill: #334155; }
+      .start { fill: #222222; }
+      .end-outer { fill: #ffffff; stroke: #222222; stroke-width: 3; }
+      .end-inner { fill: #222222; }
+    </style>
+  </defs>
+  <rect width="1000" height="1320" fill="#ffffff"/>
+  <text class="title" x="500" y="38" text-anchor="middle">Figure 4.5: Assessment Workflow Activity Diagram</text>
+
+  <!-- Initial node -->
+  <circle class="start" cx="450" cy="78" r="13"/>
+  <path class="flow" d="M450 91 V116"/>
+
+  <!-- Main linear workflow -->
+  <rect class="action" x="270" y="120" width="360" height="58" rx="9"/>
+  <text class="action-text" x="450" y="155">Doctor logs in</text>
+  <path class="flow" d="M450 178 V207"/>
+
+  <rect class="action" x="270" y="210" width="360" height="58" rx="9"/>
+  <text class="action-text" x="450" y="245">Select or register patient</text>
+  <path class="flow" d="M450 268 V301"/>
+
+  <!-- MRI decision and optional branch -->
+  <polygon class="decision" points="450,302 575,362 450,422 325,362"/>
+  <text class="decision-text" x="450" y="356"><tspan x="450">MRI scan</tspan><tspan x="450" dy="20">available?</tspan></text>
+
+  <path class="flow" d="M575 362 H676"/>
+  <text class="label" x="616" y="350">Yes</text>
+  <rect class="action" x="680" y="326" width="275" height="72" rx="9"/>
+  <text class="action-text" x="817" y="353"><tspan x="817">Upload scan; run CNN</tspan><tspan x="817" dy="20">(class probabilities + Grad-CAM)</tspan></text>
+  <path class="flow" d="M817 398 V434"/>
+  <rect class="action" x="680" y="438" width="275" height="65" rx="9"/>
+  <text class="action-text" x="817" y="465"><tspan x="817">Link MRI result</tspan><tspan x="817" dy="20">to assessment</tspan></text>
+  <path class="flow" d="M680 471 H648 V548 H630"/>
+
+  <path class="flow" d="M450 422 V548"/>
+  <text class="label" x="466" y="479">No</text>
+
+  <!-- Assessment and prediction -->
+  <rect class="action" x="270" y="552" width="360" height="66" rx="9"/>
+  <text class="action-text" x="450" y="579"><tspan x="450">Enter MMSE, MoCA, ADL and</tspan><tspan x="450" dy="20">optional domain scores</tspan></text>
+  <path class="flow" d="M450 618 V648"/>
+
+  <rect class="action" x="270" y="652" width="360" height="58" rx="9"/>
+  <text class="action-text" x="450" y="687">Validate assessment score ranges</text>
+  <path class="flow" d="M450 710 V740"/>
+
+  <rect class="action" x="270" y="744" width="360" height="58" rx="9"/>
+  <text class="action-text" x="450" y="779">Run five-stage model and SHAP analysis</text>
+  <path class="flow" d="M450 802 V832"/>
+
+  <rect class="action" x="270" y="836" width="360" height="58" rx="9"/>
+  <text class="action-text" x="450" y="871">Display stage, probabilities and recommendations</text>
+  <path class="flow" d="M450 894 V924"/>
+
+  <rect class="action" x="270" y="928" width="360" height="58" rx="9"/>
+  <text class="action-text" x="450" y="963">Physician reviews assessment</text>
+  <path class="flow" d="M450 986 V1018"/>
+
+  <!-- Sign-off decision -->
+  <polygon class="decision" points="450,1019 575,1079 450,1139 325,1079"/>
+  <text class="decision-text" x="450" y="1073"><tspan x="450">Confirm</tspan><tspan x="450" dy="20">decision?</tspan></text>
+
+  <path class="flow" d="M325 1079 H190"/>
+  <text class="label" x="245" y="1067">No</text>
+  <rect x="20" y="1046" width="165" height="66" rx="9" fill="#fff5e8" stroke="#d97706" stroke-width="2"/>
+  <text class="action-text" x="102" y="1073"><tspan x="102">Save notes</tspan><tspan x="102" dy="20">(review pending)</tspan></text>
+  <path class="flow" d="M102 1112 V1171 H270"/>
+
+  <path class="flow" d="M575 1079 H680"/>
+  <text class="label" x="625" y="1067">Yes</text>
+  <rect x="684" y="1046" width="240" height="66" rx="9" fill="#e8f7ed" stroke="#16803c" stroke-width="2"/>
+  <text class="action-text" x="804" y="1073"><tspan x="804">Sign off assessment</tspan><tspan x="804" dy="20">(status: Confirmed)</tspan></text>
+  <path class="flow" d="M804 1112 V1171 H630"/>
+
+  <!-- Report and final node -->
+  <rect x="270" y="1175" width="360" height="62" rx="9" fill="#f3edff" stroke="#7042b8" stroke-width="2"/>
+  <text class="action-text" x="450" y="1212">Generate / download PDF report</text>
+  <path class="flow" d="M450 1237 V1271"/>
+  <circle class="end-outer" cx="450" cy="1288" r="15"/>
+  <circle class="end-inner" cx="450" cy="1288" r="8"/>
+</svg>

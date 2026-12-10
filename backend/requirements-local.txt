@@ -14,12 +14,15 @@ passlib[bcrypt]==1.7.4
 python-multipart==0.0.9
 email-validator==2.1.1
 
-# ML (core only)
+# ML
 numpy==1.26.4
 pandas==2.2.2
 scikit-learn==1.4.2
 shap==0.45.1
 joblib==1.4.2
+torch==2.10.0
+torchvision==0.25.0
+Pillow==13.0.0
 
 # Reports
 reportlab==4.2.0

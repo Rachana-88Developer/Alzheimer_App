@@ -17,6 +17,9 @@ xgboost==2.0.3
 lightgbm==4.3.0
 shap==0.45.1
 joblib==1.4.2
+torch==2.10.0
+torchvision==0.25.0
+Pillow==13.0.0
 
 # Reports
 reportlab==4.2.0
