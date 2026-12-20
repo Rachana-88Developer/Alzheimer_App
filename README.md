@@ -65,7 +65,7 @@ The resume also records benchmarking with KNN and Decision Tree. The black book 
 
 ## 📈 Results from the implemented application
 
-![Implemented model accuracy](assets/implemented_model_accuracy.png)
+![Implemented model accuracy](implemented_model_accuracy.png)
 
 | Model | Evaluation data | Accuracy | Precision | F1-score |
 |---|---|---:|---:|---:|
@@ -76,7 +76,7 @@ The resume also records benchmarking with KNN and Decision Tree. The black book 
 
 ## 📊 Comparative results transcribed from the research-paper table
 
-![Research paper comparison](assets/research_paper_comparison.png)
+![Research paper comparison](research_paper_comparison.png)
 
 | Model | Accuracy | Precision | F1-score |
 |---|---:|---:|---:|
@@ -132,15 +132,6 @@ flowchart TD
 | Explainability | SHAP, MRI heatmap visualisation |
 | Database | SQLite (`cdss.db`) |
 | Deployment | Docker, Docker Compose |
-
-## ⚠️ Limitations
-
-- MRI evaluation uses 2D images from a public augmented Kaggle dataset.
-- MRI four-class labels differ from the five clinical stages.
-- The clinical model’s 99% result uses synthetic test data.
-- Large-scale prospective clinical validation is not established.
-- The application is a research prototype, not a certified medical device.
-- Predictions and recommendations must be reviewed by a qualified clinician.
 
 ## 🔭 Future work
 
