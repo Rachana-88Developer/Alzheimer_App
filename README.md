@@ -16,13 +16,33 @@
 
 ---
 
-## 🔎 Project overview
+## 🔎 Project Overview
 
-This project explores machine learning and deep learning for Alzheimer’s assessment by combining **2D brain MRI classification**, **cognitive and functional assessment scores**, and **explainable AI** in a clinician-facing web application.
+# 🧠 Alzheimer’s Clinical Decision Support System
+**🏥 Sponsored by Sanjivani Hospital, Pune | 2026 – Present**
 
-The system presents MRI class probabilities and heatmap visualisation, five-stage clinical probabilities, SHAP feature explanations, rule-based recommendations, clinician review/sign-off, and PDF report generation.
+<div align="center">
 
-> ⚕️ **Research prototype only.** This software is not a medical device and does not provide an autonomous diagnosis. Outputs require review by a qualified healthcare professional.
+# 🎯 61% CLINICAL DIAGNOSTIC ACCURACY
+
+### <sub>Validated by Sanjivani Hospital Neurologist</sub>
+
+</div>
+
+An AI-powered, full-stack clinical decision support platform built to assist doctors in Alzheimer’s disease assessment through MRI analysis, real-patient clinical records, and explainable AI.
+
+**⚡ What makes it stand out?**
+
+- 🧠 **MRI Intelligence** — Deep learning-based brain MRI assessment.
+- 📊 **5-Stage Classification** — Clinical assessment across five Alzheimer’s-related stages.
+- 🔍 **Explainable AI** — SHAP-based feature interpretation.
+- 🩺 **Hospital Collaboration** — Evaluation using real patient records with neurologist validation at Sanjivani Hospital, Pune.
+- 📄 **Automated Reports** — PDF-based clinical assessment reports.
+- 🔐 **Secure Full-Stack Platform** — JWT authentication, patient management, and doctor dashboard.
+
+**🛠 Tech Stack:** Python · FastAPI · React.js · MySQL · Neo4j · JWT · ReportLab
+
+> ⚕️ Clinical decision-support research project. AI predictions assist assessment and do not replace professional medical judgement.
 
 ## ✨ Key features
 
